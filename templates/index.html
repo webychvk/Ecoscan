@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f5f7f2" />
+    <meta name="description" content="Scan a photo of waste or an electricity bill with EcoScan." />
+    <title>EcoScan — make every item count</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="{{ url_for('static', filename='app.css') }}" />
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="EcoScan home"><span class="brand-mark">e</span><span>eco<span class="brand-strong">scan</span></span></a>
+      <div class="topbar-note"><span class="status-dot"></span> A little more clarity for a greener day</div>
+      <a class="github-link" href="https://github.com/webychvk/Ecoscan" target="_blank" rel="noreferrer">Project <span aria-hidden="true">↗</span></a>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="eyebrow-line"></span> YOUR EVERYDAY IMPACT, MADE VISIBLE</div>
+          <h1>Make every<br />item <span>count.</span></h1>
+          <p>One photo can help you understand what belongs in the recycling, what’s on your bill, and the difference it can make.</p>
+          <div class="hero-footnote"><span class="sparkle">✳</span> Thoughtful estimates. Clear answers. Less guesswork.</div>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+          <div class="art-sun"></div><div class="art-leaf leaf-one">✳</div><div class="art-leaf leaf-two">✳</div>
+          <div class="art-card"><span class="art-card-icon">↗</span><span>Small choices<br /><b>add up.</b></span><i></i></div>
+          <div class="art-caption">A better picture<br />of what comes next.</div>
+        </div>
+      </section>
+
+      <section class="workspace" aria-labelledby="scan-title">
+        <div class="section-heading">
+          <div><div class="eyebrow"><span class="eyebrow-line"></span> START WITH A PHOTO</div><h2 id="scan-title">What are we looking at?</h2></div>
+          <span class="step-label"><span>01</span> / 02</span>
+        </div>
+        <div class="workspace-grid">
+          <form id="scan-form" class="upload-card">
+            <input id="image-input" name="image" type="file" accept="image/jpeg,image/png,image/webp,image/bmp" hidden />
+            <div class="drop-zone" id="drop-zone" role="button" tabindex="0" aria-label="Choose an image to scan">
+              <div id="empty-state" class="empty-state">
+                <div class="upload-icon"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 16V4m0 0L7.5 8.5M12 4l4.5 4.5M5 14.5v3A2.5 2.5 0 0 0 7.5 20h9a2.5 2.5 0 0 0 2.5-2.5v-3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+                <h3>Drop your image here</h3><p>or <button type="button" id="browse-button" class="text-button">browse files</button> to find one</p>
+                <span class="file-note">JPG, PNG, WEBP or BMP · up to 15 MB</span>
+              </div>
+              <div id="preview-state" class="preview-state" hidden><img id="image-preview" alt="Preview of selected image" /><div class="preview-shade"><span id="file-name"></span><button type="button" id="remove-button" class="remove-button" aria-label="Remove image">×</button></div></div>
+            </div>
+            <div class="upload-footer"><span><span class="lock-icon">⌑</span> Your image is used only for this scan.</span><button id="scan-button" class="scan-button" type="submit" disabled>Scan image <span>↗</span></button></div>
+          </form>
+          <aside class="what-card">
+            <div class="what-icon">✳</div><div class="eyebrow">A QUICK LOOK</div><h3>One scan.<br />A clearer next step.</h3>
+            <div class="what-divider"></div>
+            <div class="what-row"><span class="row-icon leaf-icon">↗</span><span><b>Waste &amp; everyday objects</b><small>See materials, sorting suggestions and estimated impact.</small></span></div>
+            <div class="what-row"><span class="row-icon bill-icon">▤</span><span><b>Utility bills</b><small>Read key details and estimate electricity emissions.</small></span></div>
+            <div class="privacy-note"><span>i</span> Results are estimates. Check anything flagged for review.</div>
+          </aside>
+        </div>
+      </section>
+
+      <section id="result-section" class="result-section" aria-live="polite" hidden>
+        <div class="section-heading result-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span> YOUR SCAN</div><h2>Here’s what we found.</h2></div><span id="review-badge" class="review-badge" hidden>Needs a second look</span></div>
+        <div id="error-box" class="error-box" hidden></div>
+        <div id="result-content"></div>
+      </section>
+
+      <section class="how-section">
+        <div class="eyebrow"><span class="eyebrow-line"></span> SIMPLE BY DESIGN</div><h2>From photo to <span>possibility.</span></h2>
+        <div class="how-grid"><article><span class="how-number">01</span><h3>Share a photo</h3><p>Upload an everyday object or a utility bill. No special setup needed.</p></article><article><span class="how-number">02</span><h3>Get the useful bits</h3><p>EcoScan identifies materials or reads key bill details for you.</p></article><article><span class="how-number">03</span><h3>Choose your next step</h3><p>Use the guidance as a starting point, and verify local rules when needed.</p></article></div>
+      </section>
+    </main>
+    <footer><a class="brand footer-brand" href="/"><span class="brand-mark">e</span><span>eco<span class="brand-strong">scan</span></span></a><span>Better choices start with better information.</span><span class="footer-year">Made for a more mindful everyday.</span></footer>
+    <script src="{{ url_for('static', filename='app.js') }}" defer></script>
+  </body>
+</html>
